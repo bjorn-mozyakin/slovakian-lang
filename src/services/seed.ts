@@ -233,6 +233,7 @@ const PRESETS: Record<string, PresetEntry[]> = {
     ['doprava', 'doprava', 'транспорт'], ['nastupiste', 'nástupište', 'платформа'], ['kolaj', 'koľaj', 'рельс, путь'],
     ['cestujuci', 'cestujúci', 'пассажир'], ['chodec', 'chodec', 'пешеход'], ['cyklista', 'cyklista', 'велосипедист'],
     ['motocyklista', 'motocyklista', 'мотоциклист'], ['vodic', 'vodič', 'водитель', 'noun'],
+    ['vozen', 'vozeň', 'вагон', 'noun'],
   ],
   'Автомобиль': [
     ['kapota', 'kapota', 'капот', 'noun'], ['batozinovy_priestor', 'batožinový priestor', 'багажник', 'noun'],
@@ -294,6 +295,7 @@ const PRESETS: Record<string, PresetEntry[]> = {
     ['bazen', 'bazén', 'бассейн'], ['veza', 'veža', 'башня'],
     ['hrad', 'hrad', 'замок, крепость'], ['palac', 'palác', 'дворец'], ['galeria', 'galéria', 'галерея'],
     ['nadrazie', 'nádražie', 'вокзал'], ['letisko', 'letisko', 'аэропорт'],
+    ['mesita', 'mešita', 'мечеть', 'noun'], ['synagoga', 'synagóga', 'синагога', 'noun'],
   ],
   'Места': [
     ['trh', 'trh', 'рынок'], ['park', 'park', 'парк'],
@@ -401,6 +403,7 @@ const PRESETS: Record<string, PresetEntry[]> = {
     ['naradie', 'náradie', 'инструменты', 'noun'], ['dielna', 'dielňa', 'мастерская', 'noun'], ['remeslo', 'remeslo', 'ремесло', 'noun'],
     ['majster', 'majster', 'мастер', 'noun'], ['opravar', 'opravár', 'ремонтник', 'noun'], ['udrzbar', 'údržbár', 'ремонтник', 'noun'],
     ['pomocka', 'pomôcka', 'принадлежность, вспомогательное средство', 'noun'],
+    ['mastnota', 'mastnota', 'жир, жирное загрязнение', 'noun'],
   ],
   'Основные прилагательные 1': [
     ['velky', 'veľký', 'большой', 'adjective'], ['maly', 'malý', 'маленький', 'adjective'],
@@ -490,6 +493,12 @@ const PRESETS: Record<string, PresetEntry[]> = {
     ['rukavice', 'rukavice', 'перчатки', 'noun'], ['sal', 'šál', 'шарф', 'noun'],
     ['prsten', 'prsteň', 'кольцо', 'noun'],
     ['doplnok', 'doplnok', 'дополнение, аксессуар', 'noun'],
+    ['ram', 'rám', 'оправа, рама', 'noun'], ['vrstva', 'vrstva', 'слой, покрытие', 'noun'],
+    ['hydrofobna_vrstva', 'hydrofóbna vrstva', 'водоотталкивающее покрытие', 'noun'],
+    ['oleofobna_vrstva', 'oleofóbna vrstva', 'жироотталкивающее покрытие', 'noun'],
+    ['ochranna_vrstva', 'ochranná vrstva', 'защитное покрытие', 'noun'],
+    ['antireflexna_vrstva', 'antireflexná vrstva', 'антибликовое покрытие', 'noun'],
+    ['odolnost_proti_poskriabaniu', 'odolnosť proti poškriabaniu', 'устойчивость к царапинам', 'noun'],
   ],
   'Части тела: голова': [
     ['hlava', 'hlava', 'голова', 'noun'], ['tvar', 'tvár', 'лицо', 'noun'],
@@ -672,6 +681,7 @@ const PRESETS: Record<string, PresetEntry[]> = {
     ['odpustit', 'odpustiť', 'простить', 'verb'], ['ospravedlnit_sa', 'ospravedlniť sa', 'извиниться', 'verb'],
     ['adoptovat', 'adoptovať', 'усыновлять', 'verb'],
     ['holka', 'holka', 'девушка', 'noun'], ['chalan', 'chalan', 'парень', 'noun'],
+    ['frajer', 'frajer', 'парень (разг., отношения)', 'noun'], ['mladik', 'mladík', 'юноша', 'noun'],
   ],
   'Семья': [
     ['rodina', 'rodina', 'семья', 'noun'], ['dieta', 'dieťa', 'ребенок', 'noun'], ['rodic', 'rodič', 'родитель', 'noun'],
@@ -726,6 +736,9 @@ const PRESETS: Record<string, PresetEntry[]> = {
     ['analytik', 'analytik', 'аналитик', 'noun'],
     ['zivnostnik', 'živnostník', 'индивидуальный предприниматель', 'noun'],
     ['predajca', 'predajca', 'продавец', 'noun'], ['kadernik', 'kaderník', 'парикмахер', 'noun'],
+    ['doktor', 'doktor', 'доктор', 'noun'], ['zdravotny_brat', 'zdravotný brat', 'медбрат', 'noun'],
+    ['spisovatel', 'spisovateľ', 'писатель', 'noun'], ['prekladatel', 'prekladateľ', 'письменный переводчик', 'noun'],
+    ['tlmocnik', 'tlmočník', 'устный переводчик', 'noun'], ['rezizer', 'režisér', 'режиссёр', 'noun'],
   ],
   'Должности': [
     ['sef', 'šéf', 'начальник', 'noun'],
@@ -950,6 +963,7 @@ const PRESETS: Record<string, PresetEntry[]> = {
     ['pripravok', 'prípravok', 'средство, препарат', 'noun'], ['osetrovanie', 'ošetrovanie', 'уход, обработка, лечение', 'noun'],
     ['osetrenie', 'ošetrenie', 'обработка, лечение, процедура', 'noun'],
     ['moc', 'moč', 'моча', 'noun'], ['stolica', 'stolica', 'кал', 'noun'], ['vysetrenia', 'vyšetrenia', 'анализы', 'noun'],
+    ['predpis', 'predpis', 'рецепт, предписание', 'noun'],
   ],
   'Спорт': [
     ['sport', 'šport', 'спорт', 'noun'], ['futbal', 'futbal', 'футбол', 'noun'], ['hokej', 'hokej', 'хоккей', 'noun'],
@@ -1079,6 +1093,8 @@ const PRESETS: Record<string, PresetEntry[]> = {
     ['dokonalost', 'dokonalosť', 'совершенство', 'noun'],
     ['nebezpecenstvo', 'nebezpečenstvo', 'опасность', 'noun'], ['riziko', 'riziko', 'риск', 'noun'],
     ['hrozba', 'hrozba', 'угроза', 'noun'], ['vybuch', 'výbuch', 'взрыв', 'noun'],
+    ['nalez', 'nález', 'находка, медицинское заключение', 'noun'], ['pestrost', 'pestrosť', 'разнообразие, пестрота', 'noun'],
+    ['odolnost', 'odolnosť', 'устойчивость, сопротивляемость', 'noun'],
   ],
   'Эмоции и чувства': [
     ['pocit', 'pocit', 'чувство', 'noun'], ['nalada', 'nálada', 'настроение', 'noun'], ['emocia', 'emócia', 'эмоция', 'noun'],
@@ -1125,6 +1141,7 @@ const PRESETS: Record<string, PresetEntry[]> = {
     ['rychlost', 'rýchlosť', 'скорость', 'noun'], ['vzdialenost', 'vzdialenosť', 'расстояние', 'noun'],
     ['mnozstvo', 'množstvo', 'количество', 'noun'], ['pocet', 'počet', 'количество, число', 'noun'],
     ['polovica', 'polovica', 'половина', 'noun'], ['par', 'pár', 'пара', 'noun'], ['kus', 'kus', 'кусок, штука', 'noun'],
+    ['hrubka', 'hrúbka', 'толщина', 'noun'],
   ],
   'Государство и политика': [
     ['stat', 'štát', 'государство', 'noun'], ['republika', 'republika', 'республика', 'noun'],
@@ -1210,6 +1227,7 @@ const PRESETS: Record<string, PresetEntry[]> = {
     ['vlastnit', 'vlastniť', 'владеть', 'verb'], ['pozicat', 'požičať', 'одолжить', 'verb'], ['pozicat_si', 'požičať si', 'взять взаймы', 'verb'],
     ['splatit', 'splatiť', 'погасить', 'verb'], ['poistit', 'poistiť', 'застраховать', 'verb'],
     ['setrit', 'šetriť', 'экономить, беречь', 'verb'], ['usetrit', 'ušetriť', 'сэкономить', 'verb'],
+    ['sporiaci_ucet', 'sporiaci účet', 'накопительный счёт', 'noun'], ['zaloha', 'záloha', 'предоплата, задаток', 'noun'],
   ],
   'Деньги и покупки': [
     ['cena', 'cena', 'цена', 'noun'], ['peniaze', 'peniaze', 'деньги', 'noun'], ['euro', 'euro', 'евро', 'noun'],
@@ -1223,6 +1241,7 @@ const PRESETS: Record<string, PresetEntry[]> = {
     ['minut', 'minúť', 'потратить', 'verb'], ['zarobit', 'zarobiť', 'заработать', 'verb'],
     ['platit', 'platiť', 'платить', 'verb'], ['zaplatit', 'zaplatiť', 'заплатить', 'verb'], ['kupit', 'kúpiť', 'купить', 'verb'], ['predat', 'predať', 'продать', 'verb'],
     ['uhradit', 'uhradiť', 'оплатить', 'verb'],
+    ['zaruka', 'záruka', 'гарантия', 'noun'],
   ],
   'Глаголы: работа и организация': [
     ['absolvovat', 'absolvovať', 'проходить, завершать', 'verb'], ['akceptovat', 'akceptovať', 'принимать, соглашаться', 'verb'],
