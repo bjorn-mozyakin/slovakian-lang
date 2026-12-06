@@ -1,5 +1,5 @@
 import type { GameType, SprintScore, Word, WordSet, WordSetItem } from '../entities/types'
-import { GAMES, MASTERY_TARGET } from '../entities/types'
+import { GAMES, MASTERY_GAMES } from '../entities/types'
 import { readJson, writeJson, STORAGE_KEYS } from './localStorageKeys'
 import { notifyDataChanged } from './dataEvents'
 
@@ -26,10 +26,18 @@ export function getWords(): Word[] {
   // все игры (статус и так их уже исключает из тренировки); для остальных —
   // пустой список (старый общий счётчик не говорит, в каких именно играх
   // был прогресс, поэтому начинаем историю по играм заново).
-  return readJson<Word[]>(STORAGE_KEYS.words, []).map((w) => ({
-    ...w,
-    solvedInGames: w.solvedInGames ?? (w.status === 'learned' ? ALL_GAME_TYPES : []),
-  }))
+  return readJson<Word[]>(STORAGE_KEYS.words, []).map((w) => {
+    const solvedInGames = w.solvedInGames ?? (w.status === 'learned' ? ALL_GAME_TYPES : [])
+    // Если состав MASTERY_GAMES меняется (как со Спринтом — раньше он тоже
+    // требовался), слова, которые уже и так удовлетворяют новому правилу,
+    // иначе остались бы "not_learned" навсегда: recordAnswer пересчитывает
+    // статус только при добавлении НОВОГО для слова типа игры, а добирать
+    // больше нечего. Статус только дотягиваем до "выучено", никогда не
+    // отбираем уже засчитанный прогресс.
+    const status: Word['status'] =
+      w.status === 'learned' || MASTERY_GAMES.every((g) => solvedInGames.includes(g)) ? 'learned' : 'not_learned'
+    return { ...w, solvedInGames, status }
+  })
 }
 
 function saveWords(words: Word[]): void {
@@ -111,14 +119,14 @@ export function setAllWordsStatus(userId: string, status: Word['status']): void 
  * правильный ответ в той же игре ничего не меняет, слово там больше и не
  * должно появляться). Неправильный ответ не откатывает прогресс — слово
  * просто остаётся доступным для повторной попытки в этой же игре. Когда
- * набирается MASTERY_TARGET разных игр — слово становится "выучено".
+ * набраны все игры из MASTERY_GAMES — слово становится "выучено".
  */
 export function recordAnswer(id: string, gameType: GameType, isCorrect: boolean): void {
   if (!isCorrect) return
   const words = getWords().map((w) => {
     if (w.id !== id || w.solvedInGames.includes(gameType)) return w
     const solvedInGames = [...w.solvedInGames, gameType]
-    const status: Word['status'] = solvedInGames.length >= MASTERY_TARGET ? 'learned' : 'not_learned'
+    const status: Word['status'] = MASTERY_GAMES.every((g) => solvedInGames.includes(g)) ? 'learned' : 'not_learned'
     return { ...w, solvedInGames, status, updatedAt: nowIso() }
   })
   saveWords(words)

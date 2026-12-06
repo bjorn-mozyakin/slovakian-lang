@@ -17,11 +17,6 @@ import { MemoryGame } from '../../components/games/MemoryGame/MemoryGame'
 import { SprintGame } from '../../components/games/SprintGame/SprintGame'
 import './GamePage.scss'
 
-const MIN_WORDS_FOR: Partial<Record<GameType, number>> = {
-  builder: 3,
-  memory: 3,
-}
-
 export function GamePage() {
   const { gameType } = useParams<{ gameType: GameType }>()
   const navigate = useNavigate()
@@ -94,17 +89,6 @@ export function GamePage() {
   }
 
   if (roundWords.length === 0) return noWordsEmptyState
-
-  const minRequired = MIN_WORDS_FOR[gameType] ?? 1
-  if (roundWords.length < minRequired) {
-    return (
-      <EmptyState
-        title="Недостаточно слов для этой игры"
-        description={`Нужно как минимум ${minRequired} невыученных слова в выбранных наборах.`}
-        action={<Button onClick={() => navigate('/')}>К странице Тренировки</Button>}
-      />
-    )
-  }
 
   return (
     <GameShell title={game.title} onExit={() => navigate('/')} fitScreen={gameType === 'memory'}>
