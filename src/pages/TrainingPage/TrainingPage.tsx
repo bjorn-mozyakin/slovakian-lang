@@ -1,7 +1,8 @@
 import { useMemo, useState } from 'react'
+import type { CSSProperties } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useAuth } from '../../hooks/useAuth'
-import { useWordSets, useWordCountForSet } from '../../hooks/useWordSets'
+import { useWordSets, useSetProgress } from '../../hooks/useWordSets'
 import { useSelectedWordSets } from '../../hooks/useSelectedWordSets'
 import { useWords } from '../../hooks/useWords'
 import { getNotLearnedPool, getWordsBySetIds } from '../../services/wordsService'
@@ -25,14 +26,18 @@ function TrainingChip({
   active: boolean
   onToggle: () => void
 }) {
-  const count = useWordCountForSet(set.id)
+  const { total, learned } = useSetProgress(set.id)
+  const progress = total > 0 ? (learned / total) * 100 : 0
   return (
     <button
       className={`training-page__chip${active ? ' training-page__chip--active' : ''}`}
+      style={{ '--progress': `${progress}%` } as CSSProperties}
       onClick={onToggle}
     >
       {set.name}
-      <span className="training-page__chip-count">{count}</span>
+      <span className="training-page__chip-count">
+        {learned} из {total}
+      </span>
     </button>
   )
 }
@@ -61,7 +66,9 @@ function CategoryGroup({
   const someSelected = selectedCount > 0 && !allSelected
   // Без useMemo: должно пересчитываться при любом изменении слов/наборов,
   // а не только когда меняется сам список sets этой категории.
-  const totalWords = getWordsBySetIds(userId, sets.map((s) => s.id)).length
+  const wordsInCategory = getWordsBySetIds(userId, sets.map((s) => s.id))
+  const totalWords = wordsInCategory.length
+  const learnedWords = wordsInCategory.filter((w) => w.status === 'learned').length
 
   return (
     <div className="training-page__category">
@@ -82,7 +89,7 @@ function CategoryGroup({
             {category}
           </span>
           <span className="training-page__category-meta">
-            {selectedCount}/{sets.length} наборов · {wordsCountLabel(totalWords)}
+            {selectedCount}/{sets.length} наборов · {learnedWords} из {wordsCountLabel(totalWords)}
           </span>
         </button>
       </div>

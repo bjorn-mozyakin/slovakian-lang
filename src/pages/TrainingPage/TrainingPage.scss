@@ -163,14 +163,18 @@
     padding: v.$space-2 v.$space-4;
     border-radius: 999px;
     border: 1px solid v.$color-border;
-    background: v.$color-surface;
+    // Прогресс выученных слов — бледная заливка слева направо поверх
+    // обычного фона плашки; --progress выставляется инлайн из TSX.
+    background:
+      linear-gradient(to right, rgba(v.$color-success, 0.22) var(--progress, 0%), transparent var(--progress, 0%)),
+      v.$color-surface;
     color: v.$color-text-muted;
     font-size: v.$font-size-sm;
 
     &--active {
-      background: v.$color-primary;
-      border-color: v.$color-primary;
-      color: #fff;
+      border: 2px solid v.$color-primary;
+      padding: calc(#{v.$space-2} - 1px) calc(#{v.$space-4} - 1px);
+      color: v.$color-primary-hover;
     }
   }
 

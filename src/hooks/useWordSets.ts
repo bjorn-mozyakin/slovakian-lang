@@ -16,16 +16,6 @@ export function useWordSets(userId: string) {
   return { sets, reload }
 }
 
-export function useWordCountForSet(wordSetId: string): number {
-  const [count, setCount] = useState(0)
-  const recompute = useCallback(() => {
-    setCount(db.getWordIdsForSet(wordSetId).length)
-  }, [wordSetId])
-  useEffect(() => onDataChanged(recompute), [recompute])
-  useEffect(() => recompute(), [recompute])
-  return count
-}
-
 /** Сколько слов в наборе всего и сколько из них уже "выучено" — для галочки на карточке набора. */
 export function useSetProgress(wordSetId: string): { total: number; learned: number } {
   const [progress, setProgress] = useState({ total: 0, learned: 0 })

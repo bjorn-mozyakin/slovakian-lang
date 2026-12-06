@@ -50,9 +50,9 @@
     font-size: v.$font-size-sm;
 
     &--active {
-      background: v.$color-primary;
-      border-color: v.$color-primary;
-      color: #fff;
+      border: 2px solid v.$color-primary;
+      padding: calc(#{v.$space-2} - 1px) calc(#{v.$space-4} - 1px);
+      color: v.$color-primary-hover;
     }
   }
 
