@@ -11,13 +11,27 @@ export function useSelectedWordSets(allSets: WordSet[]) {
   // null означает "ещё не выбирали" → по умолчанию все наборы
   const effectiveIds = selectedIds ?? allSets.map((s) => s.id)
 
+  // Наборы пересоздаются под новыми id при переименовании/разбиении (пресеты
+  // в seed.ts меняются целиком, со старыми id ничего общего) — явный выбор
+  // пользователя иначе навсегда "отставал" бы от каталога: старые id тут же
+  // отфильтровываются как несуществующие, а новые никогда не появлялись бы
+  // в списке сами. Поэтому помимо чистки устаревших id наборы, которых не
+  // было в прошлый раз (т.е. появившиеся в каталоге впервые), добавляются
+  // в выбор автоматически — как будто пользователь и так выбирал "всё".
   useEffect(() => {
     if (selectedIds === null) return
-    const validIds = new Set(allSets.map((s) => s.id))
-    const filtered = selectedIds.filter((id) => validIds.has(id))
-    if (filtered.length !== selectedIds.length) {
-      setSelectedIds(filtered)
+    const currentIds = allSets.map((s) => s.id)
+    const currentIdSet = new Set(currentIds)
+    const knownIds = new Set(readJson<string[]>(STORAGE_KEYS.knownWordSetIds, selectedIds))
+    const newlyAppeared = currentIds.filter((id) => !knownIds.has(id))
+    const stillValid = selectedIds.filter((id) => currentIdSet.has(id))
+    const next = Array.from(new Set([...stillValid, ...newlyAppeared]))
+    const changed = next.length !== selectedIds.length || next.some((id) => !selectedIds.includes(id))
+    if (changed) {
+      setSelectedIds(next)
+      writeJson(STORAGE_KEYS.selectedWordSetIds, next)
     }
+    writeJson(STORAGE_KEYS.knownWordSetIds, currentIds)
   }, [allSets, selectedIds])
 
   const toggle = useCallback((id: string) => {

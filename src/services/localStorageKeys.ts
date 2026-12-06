@@ -4,6 +4,7 @@ export const STORAGE_KEYS = {
   wordSetItems: 'slovak_trainer:word_set_items',
   session: 'slovak_trainer:session',
   selectedWordSetIds: 'slovak_trainer:selected_word_set_ids',
+  knownWordSetIds: 'slovak_trainer:known_word_set_ids',
   seeded: 'slovak_trainer:seeded_v1',
   sprintScores: 'slovak_trainer:sprint_scores',
   autoplayPronunciation: 'slovak_trainer:autoplay_pronunciation',
